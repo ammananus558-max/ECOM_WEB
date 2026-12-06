@@ -1,0 +1,92 @@
+const photos = {
+  audio: 'photo-1505740420928-5e560c06d30e',
+  camera: 'photo-1516035069371-29a1b244cc32',
+  watch: 'photo-1523275335684-37898b6baf30',
+  headphones: 'photo-1505740420928-5e560c06d30e',
+  phone: 'photo-1511707171634-5f897ff02aa9',
+  speaker: 'photo-1589003077984-894e133dabab',
+  laptop: 'photo-1496181133206-80ce9b88a853',
+  camera2: 'photo-1516035069371-29a1b244cc32',
+  jacket: 'photo-1551028719-00167b16eac5',
+  shirt: 'photo-1521572163474-6864f9cf17ab',
+  bag: 'photo-1553062407-98eeb64c6a62',
+  sunglasses: 'photo-1511499767150-a48a237f0083',
+  sneaker: 'photo-1542291026-7eec264c27ff',
+  shoe: 'photo-1543163521-1bf539c55dd2',
+  runner: 'photo-1460353581641-37baddab0fa2',
+  leather: 'photo-1600185365483-26d7a4cc7519',
+  timepiece: 'photo-1523275335684-37898b6baf30',
+  classic: 'photo-1524592094714-0f0654e20314',
+  home: 'photo-1490312278390-ab64016e0aa9',
+  lamp: 'photo-1507473885765-e6ed057f782c',
+  chair: 'photo-1503602642458-232111445657',
+  vase: 'photo-1578500494198-246f612d3b3d',
+  wallet: 'photo-1627123424574-724758594e93',
+  bottle: 'photo-1602143407151-7111542de6e8',
+}
+
+const seeds = [
+  ['soundwave-headphones', 'Soundwave Studio Headphones', 'Electronics', 18900, 24900, 'audio', 'Rich, balanced sound wrapped in an exceptionally comfortable over-ear fit.'],
+  ['everyday-camera', 'Everyday Mirrorless Camera', 'Electronics', 124900, 149900, 'camera', 'A beautifully compact camera made for the moments worth keeping.'],
+  ['pocket-speaker', 'Pocket Bluetooth Speaker', 'Electronics', 12900, 16900, 'speaker', 'Room-filling sound and a refined, travel-ready aluminum finish.'],
+  ['slim-notebook', 'Slimline Notebook Pro', 'Electronics', 269900, 299900, 'laptop', 'Thoughtful performance for focused work, creative days, and everything between.'],
+  ['cotton-overshirt', 'The Cotton Overshirt', 'Fashion', 12400, 15900, 'jacket', 'An easy layer in brushed organic cotton, designed for everyday wear.'],
+  ['essential-tee', 'Essential Cotton Tee', 'Fashion', 3900, 4900, 'shirt', 'A substantial, soft-touch staple with a considered modern fit.'],
+  ['weekender-tote', 'Weekend Leather Tote', 'Fashion', 21900, 27900, 'bag', 'A roomy, beautifully made companion for commutes and long weekends.'],
+  ['city-sunglasses', 'City Frame Sunglasses', 'Fashion', 8900, 11900, 'sunglasses', 'Lightweight acetate frames with UV400 lenses and timeless lines.'],
+  ['studio-runner', 'Studio Runner Sneaker', 'Shoes', 16900, 21900, 'sneaker', 'An everyday sneaker pairing responsive cushioning with a clean profile.'],
+  ['softstep-flats', 'Softstep Leather Flats', 'Shoes', 14900, 18900, 'shoe', 'Supple leather and a cushioned sole make getting there a little easier.'],
+  ['trail-form-trainer', 'Trail Form Trainer', 'Shoes', 19900, 24900, 'runner', 'Confident grip and all-day comfort for city paths and weekend trails.'],
+  ['minimal-court', 'Minimal Court Low-Top', 'Shoes', 12900, 16900, 'leather', 'A versatile leather low-top that works with just about everything.'],
+  ['arc-watch', 'Arc Minimal Watch', 'Watches', 27900, 34900, 'watch', 'A quiet, considered dial meets a brushed stainless-steel case.'],
+  ['heritage-timepiece', 'Heritage Automatic Watch', 'Watches', 68900, 82900, 'classic', 'A precision automatic movement in a timeless, everyday silhouette.'],
+  ['field-watch', 'Field Notes Watch', 'Watches', 32900, 39900, 'timepiece', 'A durable, easy-to-read field watch with thoughtful details throughout.'],
+  ['slim-wallet', 'Slimline Card Wallet', 'Accessories', 6900, 8900, 'wallet', 'Keeps your essentials close in responsibly sourced full-grain leather.'],
+  ['daylight-lamp', 'Daylight Table Lamp', 'Home & Living', 15900, 19900, 'lamp', 'Warm, ambient light and a sculptural silhouette for your favorite corner.'],
+  ['linen-cushion', 'Linen Cloud Cushion', 'Home & Living', 5900, 7500, 'home', 'Natural linen brings a soft, lived-in finish to your space.'],
+  ['arc-chair', 'Arc Dining Chair', 'Home & Living', 34900, 42900, 'chair', 'A considered dining chair shaped from solid oak and woven cord.'],
+  ['stoneware-vase', 'Hand-finished Stoneware Vase', 'Home & Living', 7900, 9900, 'vase', 'Subtle, tactile stoneware, made to hold fresh stems or stand on its own.'],
+  ['daily-bottle', 'Daily Carry Bottle', 'Accessories', 3900, 5200, 'bottle', 'Double-wall insulation keeps your drink just the way you like it.'],
+  ['travel-headphones', 'Quiet Hours Headphones', 'Electronics', 24900, 31900, 'headphones', 'Immersive listening with adaptive noise control for wherever the day goes.'],
+  ['crossbody-bag', 'Everyday Crossbody', 'Accessories', 11900, 14900, 'bag', 'A compact, hands-free bag with clever pockets and a soft matte finish.'],
+  ['weekend-sneaker', 'Weekend Knit Sneaker', 'Shoes', 13900, 17900, 'runner', 'Breathable recycled knit and featherlight cushioning for easy days.'],
+]
+
+export const products = seeds.map(([slug, name, category, price, compareAt, photo, description], index) => ({
+  id: slug,
+  slug,
+  name,
+  category,
+  price,
+  compareAt,
+  rating: Number((4.5 + ((index * 7) % 5) / 10).toFixed(1)),
+  reviews: 28 + index * 13,
+  stock: index % 6 === 0 ? 8 : 24 + index,
+  description,
+  image: `https://images.unsplash.com/${photos[photo]}?auto=format&fit=crop&w=800&q=85`,
+  isNew: index >= 16,
+  popular: index % 3 !== 1,
+}))
+
+export const categories = [
+  { name: 'Electronics', icon: '⌁', image: products[0].image },
+  { name: 'Fashion', icon: '◌', image: products[4].image },
+  { name: 'Accessories', icon: '◇', image: products[15].image },
+  { name: 'Shoes', icon: '⌑', image: products[8].image },
+  { name: 'Watches', icon: '◷', image: products[12].image },
+  { name: 'Home & Living', icon: '⌂', image: products[16].image },
+]
+
+export const reviews = [
+  { name: 'Ayesha K.', city: 'Lahore', copy: 'Beautifully packed, lovely quality, and it arrived right on time. I have already sent the link to my sister.', stars: 5 },
+  { name: 'Hamza R.', city: 'Islamabad', copy: 'The product is exactly as described. The little details and thoughtful packaging made it feel special.', stars: 5 },
+  { name: 'Sana M.', city: 'Karachi', copy: 'A really smooth shopping experience. I appreciated the helpful updates and quick local delivery.', stars: 5 },
+  { name: 'Mariam A.', city: 'Rawalpindi', copy: 'Such a lovely edit of everyday things. My order felt personal from the moment it arrived.', stars: 5 },
+]
+
+export const promotionalBanners = [
+  { title: 'The everyday edit', label: 'A little more lovely', category: 'Fashion', image: products[4].image },
+  { title: 'Made for moving', label: 'Good things, on the go', category: 'Shoes', image: products[8].image },
+  { title: 'Small home comforts', label: 'Find your softer side', category: 'Home & Living', image: products[16].image },
+  { title: 'The little details', label: 'Pieces to keep close', category: 'Accessories', image: products[15].image },
+]
